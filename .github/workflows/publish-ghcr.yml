@@ -23,7 +23,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ghcr.io/oectprotein/oect-odesign
+  IMAGE_NAME: ghcr.io/candy688/oect-odesign
 
 jobs:
   build-and-push:

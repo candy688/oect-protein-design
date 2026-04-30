@@ -7,7 +7,7 @@ Usage:
   bash scripts/remote/docker_run_odesign_inference.sh --input configs/gaba_odesign_motif_scaffold.json [--dry-run]
 
 Environment:
-  IMAGE_REF              Defaults to ghcr.io/oectprotein/oect-odesign:cuda12.1-open
+  IMAGE_REF              Defaults to ghcr.io/candy688/oect-odesign:cuda12.1-open
   PROJECT_ROOT           Defaults to the repository root inferred from this script
   HOST_ODESIGN_DATA_DIR  Defaults to <project>/data/foundry-models/odesign/data
   HOST_ODESIGN_CKPT_DIR  Defaults to <project>/data/foundry-models/odesign/ckpt
@@ -22,7 +22,7 @@ fi
 
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 project_root="${PROJECT_ROOT:-$(cd "${script_dir}/../.." && pwd)}"
-image_ref="${IMAGE_REF:-ghcr.io/oectprotein/oect-odesign:cuda12.1-open}"
+image_ref="${IMAGE_REF:-ghcr.io/candy688/oect-odesign:cuda12.1-open}"
 host_odesign_data_dir="${HOST_ODESIGN_DATA_DIR:-${project_root}/data/foundry-models/odesign/data}"
 host_odesign_ckpt_dir="${HOST_ODESIGN_CKPT_DIR:-${project_root}/data/foundry-models/odesign/ckpt}"
 container_project_root="${CONTAINER_PROJECT_ROOT:-/workspace/oect-protein-design}"
