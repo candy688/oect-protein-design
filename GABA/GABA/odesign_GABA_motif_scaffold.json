@@ -1,0 +1,95 @@
+{
+  "_comment_purpose": "ODesign motif scaffolding 模式：冻结 PDB 4MS3 中 GABA 结合 5 残基 motif，在 150-300 aa de novo scaffold 中重建",
+  "_comment_strategy": "RFdiffusion · motif scaffolding · Freeze 5-residue motif（2xArg / 2xAsp / 1xaromatic）→ generate 150-300 aa scaffold → target。ODesign 的 motif_scaffold 模式支持 all-atom 上下文。",
+  "_comment_command": "bash inference_demo.sh --infer_model_name=odesign_base_prot_flex --input_json_path=./configs/odesign_GABA_motif_scaffold.json",
+
+  "samples": [
+    {
+      "name": "GABA_motif_scaffold_native",
+      "design_modality": "protein",
+      "design_mode": "motif_scaffold",
+      "_comment": "使用 native GABA 结合 motif（W65/S130/H170/Y250/E349）重建支架",
+
+      "reference": {
+        "pdb_file": "./data/pdb/4MS3.cif",
+        "_comment": "下载：wget https://files.rcsb.org/download/4MS3.cif -O ./data/pdb/4MS3.cif",
+        "chain": "A",
+        "ligand_id": "ABU",
+        "_comment_ligand": "ABU = GABA 在 PDB 中的配体代码"
+      },
+
+      "motif_specification": {
+        "frozen_residues": [
+          {"pdb_pos": 65,  "residue": "TRP", "lobe": "LB1", "role": "aromatic_anchor"},
+          {"pdb_pos": 130, "residue": "SER", "lobe": "LB1", "role": "H_bond_selectivity"},
+          {"pdb_pos": 170, "residue": "HIS", "lobe": "LB1", "role": "cation_recognition"},
+          {"pdb_pos": 250, "residue": "TYR", "lobe": "LB2", "role": "cation_pi_agonist_specific"},
+          {"pdb_pos": 349, "residue": "GLU", "lobe": "LB1", "role": "salt_bridge_to_NH3"}
+        ],
+        "allow_mutation_during_invfold": true,
+        "_comment_mutation": "OInvFold 阶段允许 Trp→Phe/Tyr, Ser→Thr, His→Arg/Lys 等保守替换以增强稳定性"
+      },
+
+      "scaffold_params": {
+        "total_length_range": [150, 300],
+        "min_scaffold_length_per_motif_flank": 15,
+        "secondary_structure_hints": {
+          "preferred_fold": "alpha/beta_mixed",
+          "_comment": "参考 VFT 天然折叠，采用 alpha/beta 混合 fold；但 ODesign 也会探索新拓扑"
+        },
+        "keep_ligand_rigid": false,
+        "_comment_flex": "GABA 为柔性链状分子，必须允许配体柔性（用 odesign_base_prot_flex）"
+      },
+
+      "generation_params": {
+        "N_sample": 1000,
+        "seeds": [100, 200, 300, 400, 500, 600, 700, 800],
+        "invfold_topk": 5,
+        "success_criterion": {
+          "iPAE_max": 0.7,
+          "iPTM_min": 0.75,
+          "motif_RMSD_max_A": 1.0
+        }
+      }
+    },
+
+    {
+      "name": "GABA_motif_scaffold_engineered",
+      "design_modality": "protein",
+      "design_mode": "motif_scaffold",
+      "_comment": "工程化 motif：用 Arg 替换 His170，用 Asp 替换 Ser130，构建更强的 salt-bridge 网络",
+
+      "reference": {
+        "pdb_file": "./data/pdb/4MS3.cif",
+        "chain": "A"
+      },
+
+      "motif_specification": {
+        "frozen_atoms_with_mutation": [
+          {"pdb_pos": 65,  "original": "TRP", "designed": "TRP", "note": "保留芳香笼"},
+          {"pdb_pos": 130, "original": "SER", "designed": "ASP", "note": "工程化：加强 cation clamp"},
+          {"pdb_pos": 170, "original": "HIS", "designed": "ARG", "note": "工程化：guanidinium bidentate"},
+          {"pdb_pos": 250, "original": "TYR", "designed": "PHE", "note": "优化芳香笼"},
+          {"pdb_pos": 349, "original": "GLU", "designed": "GLU", "note": "保留 -3 kcal/mol salt bridge"},
+          {"pdb_pos": "NEW_1", "original": null, "designed": "ARG", "position_hint": "near COO-", "note": "新引入 Arg 形成第二 bidentate"}
+        ],
+        "geometric_constraints": {
+          "COO_to_Arg1_NH_distance_A": 3.0,
+          "COO_to_Arg2_NH_distance_A": 3.0,
+          "NH3_to_Asp_OD_distance_A": 2.8,
+          "NH3_to_aromatic_centroid_distance_A": 4.5
+        }
+      },
+
+      "scaffold_params": {
+        "total_length_range": [180, 280]
+      },
+
+      "generation_params": {
+        "N_sample": 800,
+        "seeds": [1, 2, 3, 4, 5],
+        "invfold_topk": 8
+      }
+    }
+  ]
+}

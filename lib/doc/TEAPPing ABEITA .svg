@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="'Georgia', 'Times New Roman', serif">
+  <defs>
+    <linearGradient id="strandAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#E8A84C"/>
+      <stop offset="0.5" stop-color="#D4892C"/>
+      <stop offset="1" stop-color="#B87320"/>
+    </linearGradient>
+    <linearGradient id="strandTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#3D9B8F"/>
+      <stop offset="0.5" stop-color="#2A7A6F"/>
+      <stop offset="1" stop-color="#1E5F56"/>
+    </linearGradient>
+    <linearGradient id="barrelHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" stop-color="rgba(255,255,255,0.3)"/>
+      <stop offset="0.3" stop-color="rgba(255,255,255,0.05)"/>
+      <stop offset="0.7" stop-color="rgba(0,0,0,0.05)"/>
+      <stop offset="1" stop-color="rgba(0,0,0,0.15)"/>
+    </linearGradient>
+    <linearGradient id="pedotGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" stop-color="#1A5276"/>
+      <stop offset="0.5" stop-color="#1F6F8B"/>
+      <stop offset="1" stop-color="#1A5276"/>
+    </linearGradient>
+    <linearGradient id="auGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#DAA520"/>
+      <stop offset="0.5" stop-color="#C8941E"/>
+      <stop offset="1" stop-color="#B8860B"/>
+    </linearGradient>
+    <linearGradient id="barrelBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" stop-color="#358075"/>
+      <stop offset="0.15" stop-color="#4DA89A"/>
+      <stop offset="0.4" stop-color="#3D9B8F"/>
+      <stop offset="0.6" stop-color="#2E8579"/>
+      <stop offset="0.85" stop-color="#246B62"/>
+      <stop offset="1" stop-color="#1E5F56"/>
+    </linearGradient>
+    <marker id="arrowRight" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2C3E50"/>
+    </marker>
+    <marker id="arrowRightSmall" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto">
+      <polygon points="0 0, 8 2.5, 0 5" fill="#5D6D7E"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.12"/>
+    </filter>
+    <filter id="softShadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#FFFFFF" y="-3.978" x="-4.86"/>
+  <line x1="40" y1="42" x2="1880" y2="42" stroke="#2C3E50" stroke-width="0.5"/>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; font-variant: small-caps; letter-spacing: 3px; white-space: pre;" x="40" y="34">NATURE · STRUCTURAL BIOLOGY — VOL. AD / 42 · FEATURE</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; font-variant: small-caps; letter-spacing: 3px; text-anchor: end; white-space: pre;" x="1880" y="34">ALZHEIMER'S DIAGNOSTIC · BINDER DESIGN</text>
+  <text style="fill: rgb(27, 38, 49); font-family: Georgia, serif; font-size: 55px; font-weight: 700; white-space: pre;" x="40" y="100">Trapping Amyloid-β42</text>
+  <text style="fill: rgb(52, 73, 94); font-family: Georgia, serif; font-size: 25px; font-style: italic; white-space: pre;" x="40" y="138">A β-sandwich cleft locks two toxic epitopes, converting a binding event into a current.</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 17px; white-space: pre;" x="40" y="168">80–150 aa de novo binder · hotspots LVFFA (17–21) + AIIGLM (30–35) · RFdiffusion3 hotspot-guided design · OECT readout</text>
+  <line x1="40" y1="182" x2="1880" y2="182" stroke="#BDC3C7" stroke-width="0.5"/>
+  <text style="fill: rgb(93, 109, 126); letter-spacing: 2px; white-space: pre;" x="55" y="210">A · TARGET</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 29px; font-weight: 700; white-space: pre;" x="55" y="244">Aβ42 Monomer &amp; Its β-Hairpin</text>
+  <text style="fill: rgb(93, 109, 126); white-space: pre;" x="55" y="270">Residues 17–21 and 30–35 form two hydrophobic β-strands</text>
+  <text style="fill: rgb(93, 109, 126); white-space: pre;" x="55" y="288">clamped by a D23–K28 salt bridge.</text>
+  <text style="fill: rgb(127, 140, 141); font-size: 15px; white-space: pre;" x="55" y="332">Toxic epitope ① · 17–21 · core hydrophobic-I</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 19px; font-weight: 700; white-space: pre;" x="55" y="378">N—</text>
+  <polygon points="82,362 340,362 360,378 340,394 82,394" fill="url(#strandAmber)" filter="url(#softShadow)"/>
+  <polygon points="340,355 380,378 340,401" fill="#D4892C" opacity="0.7"/>
+  <text transform="translate(30,0)" style="fill: rgb(255, 255, 255); font-size: 23px; font-weight: 700; letter-spacing: 8px; text-anchor: middle; white-space: pre;" x="180" y="384">L V F F A</text>
+  <path d="M 370,394 C 400,394 430,420 430,445 C 430,470 400,496 370,496" fill="none" stroke="#2C3E50" stroke-width="2" stroke-dasharray="6,3"/>
+  <circle cx="430" cy="430" r="6" fill="#3498DB"/>
+  <text style="fill: rgb(44, 62, 80); font-size: 15px; font-weight: 700; white-space: pre;" x="448" y="425">D23⁻–K28⁺</text>
+  <text style="fill: rgb(127, 140, 141); font-size: 14px; white-space: pre;" x="448" y="441">salt bridge</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 15px; white-space: pre;" x="450" y="470">β-turn</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 15px; white-space: pre;" x="450" y="486">V24–N27</text>
+  <text style="fill: rgb(127, 140, 141); font-size: 15px; white-space: pre;" x="55" y="475">Toxic epitope ② · 30–35 · core hydrophobic-II</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 19px; font-weight: 700; white-space: pre;" x="55" y="520">C—</text>
+  <polygon points="356.152 499.83 98.152 499.83 78.152 515.83 98.152 531.83 356.152 531.83" fill="url(#strandTeal)" filter="url(#softShadow)"/>
+  <polygon points="78.28 490.79 38.28 513.79 78.28 536.79" fill="#2A7A6F" opacity="0.7" style=""/>
+  <text style="fill: rgb(255, 255, 255); font-size: 23px; font-weight: 700; letter-spacing: 8px; text-anchor: middle; white-space: pre;" x="210" y="526">A I I G L M</text>
+  <text style="fill: rgb(127, 140, 141); font-size: 15px; white-space: pre;" x="55" y="578">SEQUENCE · 42 aa</text>
+  <rect x="55" y="586" width="470" height="34" rx="4" fill="#F2F4F4" stroke="#D5D8DC" stroke-width="1"/>
+  <text style="fill: rgb(44, 62, 80); font-family: &quot;Courier New&quot;, monospace; font-size: 17px; white-space: pre;"><tspan x="65" y="609">DAEFRHDSGY EVHHQK</tspan><tspan style="fill: rgb(212, 137, 44); font-weight: 700;">LVFFA</tspan><tspan>E DVGSNK</tspan><tspan style="fill: rgb(42, 122, 111); font-weight: 700;">GAIIGLM</tspan><tspan>VGGVVIA</tspan></text>
+  <text style="fill: rgb(93, 109, 126); white-space: pre; font-size: 16px;" x="52.798" y="645" transform="matrix(0.814493, 0, 0, 1.319987, 9.794394, -201.722336)">net charge at pH 7.4 ≈ −3 e · two β-strand prone stretches drive oligomer nucleation.</text>
+  <rect x="55" y="665" width="120" height="50" rx="4" fill="#F8F9F9" stroke="#D5D8DC" stroke-width="1"/>
+  <text style="fill: rgb(127, 140, 141); font-size: 13px; letter-spacing: 1px; white-space: pre;" x="65" y="682">LENGTH</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 21px; font-weight: 700; white-space: pre;" x="65" y="705">42 aa</text>
+  <rect x="190" y="665" width="150" height="50" rx="4" fill="#F8F9F9" stroke="#D5D8DC" stroke-width="1"/>
+  <text style="fill: rgb(127, 140, 141); font-size: 13px; letter-spacing: 1px; white-space: pre;" x="200" y="682">PREFERRED FOLD</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 21px; font-weight: 700; white-space: pre;" x="200" y="705">β-hairpin</text>
+  <line x1="555" y1="195" x2="555" y2="730" stroke="#E5E8E8" stroke-width="1"/>
+  <text style="fill: rgb(93, 109, 126); letter-spacing: 2px; white-space: pre;" x="580" y="210">B · CAPTURE DYNAMICS</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 27px; font-weight: 700; white-space: pre;" x="580" y="244">Complementary β-Sheet</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 27px; font-weight: 700; white-space: pre;" x="580" y="272">+ Hydrophobic Interdigitation</text>
+  <text style="fill: rgb(93, 109, 126); white-space: pre;" x="580" y="298">An edge-strand cleft (&gt; 10 Å deep, Sc &gt; 0.65) templates</text>
+  <text style="fill: rgb(93, 109, 126); white-space: pre;" x="580" y="316">Aβ42 into a locked β-conformation.</text>
+  <text style="fill: rgb(42, 122, 111); font-weight: 700; white-space: pre;" x="637" y="348">i · approach</text>
+  <line x1="637" y1="354" x2="637" y2="372" stroke="#2A7A6F" stroke-width="2" marker-end="url(#arrowRightSmall)"/>
+  <path d="M 607,368 C 612,362 618,374 624,366 C 630,358 636,374 642,366 C 648,358 654,374 660,368" fill="none" stroke="#D4892C" stroke-width="2.5" opacity="0.7"/>
+  <rect x="597" y="385" width="80" height="210" rx="40" fill="url(#barrelBody)" filter="url(#shadow)"/>
+  <rect x="597" y="385" width="80" height="210" rx="40" fill="url(#barrelHighlight)"/>
+  <rect x="617" y="380" width="40" height="28" rx="4" fill="#E8F4F2" stroke="#3D9B8F" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="615" y1="430" x2="659" y2="430" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="615" y1="455" x2="659" y2="455" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="615" y1="480" x2="659" y2="480" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="615" y1="505" x2="659" y2="505" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="615" y1="530" x2="659" y2="530" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="615" y1="555" x2="659" y2="555" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; text-anchor: middle; white-space: pre;" x="637" y="615">disordered Aβ42</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; text-anchor: middle; white-space: pre;" x="637" y="630">diffuses in</text>
+  <line x1="695" y1="490" x2="730" y2="490" stroke="#2C3E50" stroke-width="2.5" marker-end="url(#arrowRight)"/>
+  <text style="fill: rgb(42, 122, 111); font-weight: 700; white-space: pre;" x="805" y="348">ii · dock</text>
+  <rect x="765" y="385" width="80" height="210" rx="40" fill="url(#barrelBody)" filter="url(#shadow)"/>
+  <rect x="765" y="385" width="80" height="210" rx="40" fill="url(#barrelHighlight)"/>
+  <rect x="785" y="383" width="40" height="24" rx="3" fill="#D4892C" opacity="0.85"/>
+  <line x1="790" y1="410" x2="790" y2="425" stroke="#D4892C" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="800" y1="410" x2="800" y2="425" stroke="#D4892C" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="810" y1="410" x2="810" y2="425" stroke="#D4892C" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="820" y1="410" x2="820" y2="425" stroke="#D4892C" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="783" y1="445" x2="827" y2="445" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="783" y1="470" x2="827" y2="470" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="783" y1="495" x2="827" y2="495" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="783" y1="520" x2="827" y2="520" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="783" y1="545" x2="827" y2="545" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <line x1="783" y1="570" x2="827" y2="570" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; text-anchor: middle; white-space: pre;" x="805" y="615">LVFFA registers</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; text-anchor: middle; white-space: pre;" x="805" y="630">on edge strand</text>
+  <line x1="863" y1="490" x2="898" y2="490" stroke="#2C3E50" stroke-width="2.5" marker-end="url(#arrowRight)"/>
+  <text style="fill: rgb(42, 122, 111); font-weight: 700; white-space: pre;" x="975" y="348">iii · lock</text>
+  <rect x="935" y="385" width="80" height="210" rx="40" fill="url(#barrelBody)" filter="url(#shadow)"/>
+  <rect x="935" y="385" width="80" height="210" rx="40" fill="url(#barrelHighlight)"/>
+  <rect x="953" y="381" width="44" height="20" rx="3" fill="#D4892C"/>
+  <polygon points="955,420 962,408 969,420" fill="#E8A84C"/>
+  <polygon points="971,420 978,408 985,420" fill="#E8A84C"/>
+  <polygon points="987,420 994,408 1001,420" fill="#E8A84C"/>
+  <polygon points="958,425 965,437 951,437" fill="#5BC0B0" opacity="0.6"/>
+  <polygon points="974,425 981,437 967,437" fill="#5BC0B0" opacity="0.6"/>
+  <polygon points="990,425 997,437 983,437" fill="#5BC0B0" opacity="0.6"/>
+  <line x1="953" y1="455" x2="997" y2="455" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <line x1="953" y1="475" x2="997" y2="475" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <line x1="953" y1="495" x2="997" y2="495" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <line x1="953" y1="515" x2="997" y2="515" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <line x1="953" y1="535" x2="997" y2="535" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <line x1="953" y1="555" x2="997" y2="555" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="960" cy="575" r="4" fill="#D4892C"/>
+  <circle cx="975" cy="575" r="4" fill="#D4892C"/>
+  <circle cx="990" cy="575" r="4" fill="#D4892C"/>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; text-anchor: middle; white-space: pre;" x="975" y="615">β-strand locked</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; text-anchor: middle; white-space: pre;" x="975" y="630">Aβ42 immobilized</text>
+  <rect x="558.01" y="645.668" width="191.172" height="52" rx="5" fill="#FDEBD0" stroke="#E8A84C" stroke-width="1.5" style=""/>
+  <text style="fill: rgb(127, 108, 62); font-size: 13px; font-weight: 700; letter-spacing: 1.5px; white-space: pre;" x="558.806" y="660.26">MAIN-CHAIN H-BONDS</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 21px; font-weight: 700; white-space: pre;" x="590" y="692">6–8 pairs</text>
+  <rect x="758.62" y="647.258" width="177.288" height="53.104" rx="5" fill="#FDEBD0" stroke="#E8A84C" stroke-width="1.5" style=""/>
+  <text style="fill: rgb(127, 108, 62); font-size: 13px; font-weight: 700; letter-spacing: 1.5px; white-space: pre;" x="749.87" y="660.188">HYDROPHOBIC MATCH</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 21px; font-weight: 700; white-space: pre;" x="770" y="692">V / I / L / F</text>
+  <rect x="940" y="649.634" width="191.394" height="52.366" rx="5" fill="#D4EFDF" stroke="#2A7A6F" stroke-width="1.5" style=""/>
+  <text style="fill: rgb(30, 95, 86); font-size: 13px; font-weight: 700; letter-spacing: 1.5px; white-space: pre;" x="950.48" y="660.476">SHAPE COMPLEMENT.</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 21px; font-weight: 700; white-space: pre;" x="949.808" y="690.89">Sc &gt; 0.65 · &gt; 10 Å</text>
+  <line x1="1125" y1="195" x2="1125" y2="730" stroke="#E5E8E8" stroke-width="1"/>
+  <text style="fill: rgb(93, 109, 126); letter-spacing: 2px; white-space: pre;" x="1150" y="210">C · READOUT</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 27px; font-weight: 700; white-space: pre;" x="1150" y="244">From Binding to Current</text>
+  <text style="fill: rgb(93, 109, 126); white-space: pre;" x="1150" y="272">Captured Aβ42 redistributes charge at the PEDOT:PSS</text>
+  <text style="fill: rgb(93, 109, 126); white-space: pre;" x="1150" y="290">interface, shifting the OECT threshold voltage.</text>
+  <rect x="1150" y="309.982" width="450.842" height="95.018" rx="6" fill="#EBF5FB" stroke="#AED6F1" stroke-width="1" style=""/>
+  <text style="fill: rgb(41, 128, 185); font-size: 15px; white-space: pre;" x="1160" y="330">electrolyte · PBS</text>
+  <rect x="1220" y="375" width="12" height="22" rx="6" fill="#2A7A6F"/>
+  <rect x="1260" y="375" width="12" height="22" rx="6" fill="#2A7A6F"/>
+  <rect x="1300" y="375" width="12" height="22" rx="6" fill="#2A7A6F"/>
+  <rect x="1340" y="375" width="12" height="22" rx="6" fill="#2A7A6F"/>
+  <circle cx="1266" cy="370" r="7" fill="#D4892C" stroke="#B87320" stroke-width="1"/>
+  <circle cx="1306" cy="370" r="7" fill="#D4892C" stroke="#B87320" stroke-width="1"/>
+  <text style="fill: rgb(44, 62, 80); font-size: 15px; font-weight: 700; white-space: pre;" x="1380" y="338">Aβ42 net −3 e</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 14px; white-space: pre;" x="1380" y="354">perturbs local φ</text>
+  <path d="M 1375,340 L 1320,370" fill="none" stroke="#D4892C" stroke-width="1" stroke-dasharray="3,2"/>
+  <text style="fill: rgb(231, 76, 60); font-size: 14px; font-weight: 700; white-space: pre;" x="1400" y="365" transform="matrix(1.387789, 0, 0, 1.311384, -549.954346, -109.589714)">K⁺</text>
+  <text style="fill: rgb(231, 76, 60); font-size: 14px; font-weight: 700; white-space: pre;" x="1421.16" y="378.918">Na⁺</text>
+  <line x1="1407.55" y1="372.92" x2="1407.55" y2="394.92" stroke="#E74C3C" stroke-width="1.2" marker-end="url(#arrowRightSmall)"/>
+  <line x1="1448.15" y1="356.658" x2="1448.15" y2="398.658" stroke="#E74C3C" stroke-width="1.2" marker-end="url(#arrowRightSmall)"/>
+  <text style="fill: rgb(127, 140, 141); font-size: 14px; white-space: pre;" x="1460" y="380">cations → de-doping</text>
+  <rect x="1152.05" y="400" width="456.374" height="20.904" rx="3" fill="url(#auGrad)" filter="url(#softShadow)" style=""/>
+  <text style="fill: rgb(255, 255, 255); font-size: 15px; font-weight: 700; white-space: pre;" x="1190" y="414">Au gate</text>
+  <text style="fill: rgb(255, 255, 255); font-size: 14px; white-space: pre;" x="1350" y="414">V</text>
+  <text style="fill: rgb(255, 255, 255); font-size: 11px; white-space: pre;" x="1360" y="418">G</text>
+  <rect x="1180" y="422" width="320" height="20" fill="#EBF5FB" opacity="0.5"/>
+  <rect x="1188.72" y="446.596" width="376.904" height="27.274" rx="4" fill="url(#pedotGrad)" filter="url(#shadow)" style=""/>
+  <text style="fill: rgb(255, 255, 255); font-weight: 700; text-anchor: middle; white-space: pre;" x="1270" y="464">PEDOT:PSS channel</text>
+  <rect x="1150" y="448" width="30" height="22" rx="3" fill="#5D6D7E"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 14px; font-weight: 700; text-anchor: middle; white-space: pre;" x="1165" y="463">S</text>
+  <rect x="1578.39" y="449.248" width="30" height="22" rx="3" fill="#5D6D7E"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 14px; font-weight: 700; text-anchor: middle; white-space: pre;" x="1589.15" y="467.38">D</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 17px; font-weight: 700; letter-spacing: 2px; white-space: pre;" x="1150" y="510">SIGNAL CHAIN</text>
+  <circle cx="1170" cy="540" r="12" fill="#E74C3C"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 15px; font-weight: 700; text-anchor: middle; white-space: pre;" x="1170" y="545">1</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 17px; white-space: pre;" x="1195" y="545">Aβ42 oligomer enters deep cleft</text>
+  <circle cx="1170" cy="575" r="12" fill="#E67E22"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 15px; font-weight: 700; text-anchor: middle; white-space: pre;" x="1170" y="580">2</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 17px; white-space: pre;" x="1195" y="580">β-strand locking + side-chain fine-tuning</text>
+  <circle cx="1170" cy="610" r="12" fill="#27AE60"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 15px; font-weight: 700; text-anchor: middle; white-space: pre;" x="1170" y="615">3</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 17px; white-space: pre;" x="1195" y="615">ECR shift — Aβ42 charges couple to gate</text>
+  <circle cx="1170" cy="645" r="12" fill="#2980B9"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 15px; font-weight: 700; text-anchor: middle; white-space: pre;" x="1170" y="650">4</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 17px; white-space: pre;" x="1195" y="650">Δφ at interface ⇒ ΔI</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 13px; white-space: pre;" x="1347.19" y="651.072">DS</text>
+  <text style="fill: rgb(44, 62, 80); font-size: 17px; white-space: pre;" x="1371.5" y="650.288"> in OECT</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 15px; font-weight: 700; letter-spacing: 1px; white-space: pre;" x="1560" y="510">CHANNEL CURRENT</text>
+  <rect x="1555" y="520" width="180" height="120" rx="4" fill="#FAFAFA" stroke="#D5D8DC" stroke-width="1"/>
+  <line x1="1580" y1="620" x2="1720" y2="620" stroke="#2C3E50" stroke-width="1.5"/>
+  <line x1="1580" y1="530" x2="1580" y2="620" stroke="#2C3E50" stroke-width="1.5"/>
+  <text style="fill: rgb(93, 109, 126); font-size: 13px; text-anchor: middle; white-space: pre;" x="1650" y="638">time</text>
+  <text transform="rotate(-90,1568,575)" style="fill: rgb(93, 109, 126); font-size: 13px; white-space: pre;" x="1568" y="575">I</text>
+  <text transform="rotate(-90,1573,580)" style="fill: rgb(93, 109, 126); font-size: 10px; white-space: pre;" x="1573" y="580">DS</text>
+  <line x1="1585" y1="560" x2="1630" y2="560" stroke="#2980B9" stroke-width="2"/>
+  <line x1="1630" y1="560" x2="1630" y2="610" stroke="#2980B9" stroke-width="2"/>
+  <line x1="1630" y1="610" x2="1710" y2="610" stroke="#2980B9" stroke-width="2"/>
+  <line x1="1640" y1="560" x2="1640" y2="610" stroke="#E74C3C" stroke-width="1" stroke-dasharray="3,2"/>
+  <text style="fill: rgb(231, 76, 60); font-size: 15px; font-weight: 700; white-space: pre;" x="1650" y="590">ΔI</text>
+  <text style="fill: rgb(212, 137, 44); font-size: 13px; font-weight: 700; white-space: pre;" x="1632" y="548">Aβ42 capture</text>
+  <line x1="1630" y1="550" x2="1630" y2="557" stroke="#D4892C" stroke-width="1"/>
+  <line x1="40" y1="740" x2="1880" y2="740" stroke="#2C3E50" stroke-width="0.5"/>
+  <text style="fill: rgb(27, 38, 49); font-family: Georgia, serif; font-size: 51px; font-weight: 700; white-space: pre;" x="51.808" y="1076.08">80–150</text>
+  <text style="fill: rgb(27, 38, 49); font-family: Georgia, serif; font-size: 51px; font-weight: 700; white-space: pre;" x="1235.21" y="1115.57">&gt; 10 Å</text>
+  <text style="fill: rgb(127, 140, 141); white-space: pre; font-size: 16px;" x="284.056" y="1036.56">cleft depth (LVFFA + AIIGLM fit)</text>
+  <text style="fill: rgb(27, 38, 49); font-family: Georgia, serif; font-size: 51px; font-weight: 700; white-space: pre;" x="631.228" y="1064.11">&gt; 800 Å²</text>
+  <text style="fill: rgb(127, 140, 141); white-space: pre; font-size: 16px;" x="580" y="956.418">buried contact area</text>
+  <text style="fill: rgb(27, 38, 49); font-family: Georgia, serif; font-size: 51px; font-weight: 700; white-space: pre;" x="1155.48" y="1144.75">Sc &gt; 0.65</text>
+  <text style="fill: rgb(127, 140, 141); white-space: pre; font-size: 16px;" x="838.744" y="1118.12">Lawrence–Colman shape complement.</text>
+  <text style="fill: rgb(27, 38, 49); font-family: Georgia, serif; font-size: 51px; font-weight: 700; white-space: pre;" x="1434.52" y="1042.58">6–8</text>
+  <text style="fill: rgb(127, 140, 141); white-space: pre; font-size: 16px;" x="1200" y="907.242">intermolecular backbone H-bonds</text>
+  <text style="fill: rgb(27, 38, 49); font-family: Georgia, serif; font-size: 51px; font-weight: 700; white-space: pre;" x="1637.27" y="1050.75">nM K</text>
+  <text style="fill: rgb(27, 38, 49); font-size: 31px; font-style: italic; white-space: pre;" x="1676.15" y="929.38">d</text>
+  <text style="fill: rgb(127, 140, 141); white-space: pre; font-size: 16px;" x="1480" y="903.57">target oligomer affinity</text>
+  <line x1="40" y1="880" x2="1880" y2="880" stroke="#BDC3C7" stroke-width="0.5"/>
+  <text style="fill: rgb(93, 109, 126); font-weight: 700; letter-spacing: 2px; white-space: pre; font-size: 16px;" x="53.608" y="768.104">METHOD</text>
+  <text style="fill: rgb(44, 62, 80); font-family: &quot;Courier New&quot;, monospace; font-size: 18px; font-weight: 700; white-space: pre;" x="49.138" y="791.956">RFdiffusion3</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 17px; white-space: pre;" x="192.174" y="791.5"> · hotspot-guided binder design — input: 5OQV fibril frame + hotspots: LVFFA / AIIGLM</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 17px; white-space: pre;" x="875.158" y="790.52">→ backbone diffusion → ProteinMPNN sequence design → AF3 filter → OECT gate immobilization</text>
+  <rect x="35.902" y="802.228" width="1840" height="38" rx="5" fill="#F2F4F4"/>
+  <rect x="48.724" y="978.456" width="155" height="28" rx="14" fill="#2A7A6F"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 14px; font-weight: 700; text-anchor: middle; white-space: pre;" x="132" y="1009">5OQV + hotspots</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 17px; white-space: pre;" x="225" y="1009">→</text>
+  <rect x="245" y="990" width="175" height="28" rx="14" fill="#2A7A6F"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 14px; font-weight: 700; text-anchor: middle; white-space: pre;" x="332" y="1009">backbone diffusion</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 17px; white-space: pre;" x="435" y="1009">→</text>
+  <rect x="455" y="990" width="185" height="28" rx="14" fill="#2A7A6F"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 14px; font-weight: 700; text-anchor: middle; white-space: pre;" x="547" y="1009">ProteinMPNN design</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 17px; white-space: pre;" x="655" y="1009">→</text>
+  <rect x="675" y="990" width="120" height="28" rx="14" fill="#D4892C"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 14px; font-weight: 700; text-anchor: middle; white-space: pre;" x="735" y="1009">AF3 filter</text>
+  <text style="fill: rgb(93, 109, 126); font-size: 17px; white-space: pre;" x="810" y="1009">→</text>
+  <rect x="830" y="990" width="185" height="28" rx="14" fill="#1A5276"/>
+  <text style="fill: rgb(255, 255, 255); font-size: 14px; font-weight: 700; text-anchor: middle; white-space: pre;" x="922" y="1009">OECT gate immobil.</text>
+  <text style="fill: rgb(189, 195, 199); font-size: 14px; text-anchor: end; white-space: pre;" x="1880" y="1060">Fig · Aβ42-TRAP · v3 · editable SVG</text>
+  <line x1="40" y1="1070" x2="1880" y2="1070" stroke="#E5E8E8" stroke-width="0.3"/>
+</svg>

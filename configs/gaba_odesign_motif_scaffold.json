@@ -1,0 +1,16 @@
+[
+  {
+    "name": "gaba_motif_scaffold",
+    "ref_file": "./data/pdb/4MS3.pdb",
+    "motif_scaffolding": true,
+    "hotspot": "A/65,A/130,A/170,A/250,A/349",
+    "center_method": "hotspot_center",
+    "chains": [
+      {
+        "chain_type": "proteinChain",
+        "sequence": "20-40,A/65-65,15-35,A/130-130,15-35,A/170-170,20-40,A/250-250,20-40,A/349-349,20-40",
+        "length": 220
+      }
+    ]
+  }
+]

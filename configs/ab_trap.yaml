@@ -1,0 +1,73 @@
+# Direction 2: Aβ42 Oligomer Trap Protein Design
+# Uses RFdiffusion3 binder design mode
+
+target_name: "ab42_trap"
+mode: "binder"
+
+# Target: Aβ42 peptide β-strand epitope
+# Primary template: Aβ42 fibril structure for epitope geometry
+target_pdb: "data/pdb/5OQV_chainA.pdb"  # Aβ42 fibril cryo-EM (correct Aβ42 sequence)
+target_chain: "A"
+
+# Epitope targeting
+# Aβ42 key segments:
+#   β1: residues 17-21 (LVFFA) - central hydrophobic cluster
+#   β2: residues 30-35 (AIIGLM) - C-terminal β-strand
+# Target the β1-β2 junction for nucleation blocking
+target_residues: "17-21,30-35"
+hotspot_residues: "L17,V18,F19,F20,A21,I31,I32,G33,L34,M35"
+
+# Binder design parameters
+min_length: 80   # Minimum binder size (residues)
+max_length: 150  # Maximum binder size
+topology: "beta_sandwich"  # β-sandwich with deep binding cleft
+
+# Binding interface design
+interface:
+  type: "beta_strand_capture"
+  # Deep cleft to accept Aβ β-strand
+  cleft_depth: 12  # Å, deep enough for β-hairpin insertion
+  # Aromatic residues for hydrophobic contact with LVFFA
+  enriched_residues: ["Phe", "Tyr", "Trp", "Ile", "Val"]
+  # Backbone H-bonds to capture β-strand
+  hbond_pattern: "antiparallel"
+
+# Selectivity design
+selectivity:
+  target: "ab42_oligomer"
+  design_for:
+    - "oligomers"    # Primary: 2-12 mers (most toxic)
+  deprioritize:
+    - "monomers"     # Less diagnostic value
+    - "mature_fibrils"  # Less toxic, hard to dissolve
+  mechanism: "conformational_selection"
+  # Oligomers expose β1-β2 interface more than monomers
+  # Fibrils bury this interface internally
+
+# OECT integration
+oect_params:
+  gate_material: "Au"
+  immobilization: "SAM-NHS"
+  linker: "PEG6"  # Longer linker for larger analyte access
+  orientation: "opposite_to_binding_face"
+  antifouling: "zwitterionic_PEDOT-PC"  # For CSF/serum samples
+
+# Sample matrix
+clinical:
+  sample_types:
+    - "cerebrospinal_fluid"  # Gold standard
+    - "blood_plasma"         # Less invasive
+  target_concentration: "1-100 pM"  # Oligomer levels in early AD
+  required_lod: "0.1 pM"  # Sub-picomolar for early detection
+
+# Design parameters
+num_designs: 500
+device: "mps"
+seed: 42
+
+# Alternative PDB templates for validation
+alternative_templates:
+  - "5KK3"  # Aβ42 polymorph fibril (atomic resolution, 2016)
+  - "2BEG"  # Aβ42 fibril NMR structure (2005)
+  - "7Q4B"  # Aβ42 filament from human brain cryo-EM (2.5Å, 2022)
+  - "7O1Q"  # Aβ42 oligomer on αHL scaffold cryo-EM (3.4Å, 2021)

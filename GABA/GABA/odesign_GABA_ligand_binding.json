@@ -1,0 +1,99 @@
+{
+  "_comment_purpose": "ODesign 输入配置：以 GABA 小分子为靶标，生成 150-300 aa de novo 结合蛋白。对应 Pipeline Phase 1 的配体结合蛋白设计模式。",
+  "_comment_model": "配合 odesign_base_prot_flex 使用（支持配体柔性建模，对 GABA 两性离子必需）",
+  "_comment_command": "bash inference_demo.sh --infer_model_name=odesign_base_prot_flex --input_json_path=./configs/odesign_GABA_ligand_binding.json --N_sample=800 --seeds=[42,123,456,789,1011]",
+
+  "samples": [
+    {
+      "name": "GABA_binder_150aa",
+      "design_modality": "protein",
+      "design_mode": "ligand_binding_protein",
+
+      "chains": [
+        {
+          "chain_id": "L",
+          "chain_type": "ligand",
+          "smiles": "[NH3+]CCCC(=O)[O-]",
+          "_comment_smiles": "GABA 生理 pH 7.4 两性离子形式；非两性离子 SMILES 为 NCCCC(=O)O",
+          "hotspot_atoms": [
+            {"atom_name": "N1", "residue_type": "cation_recognition", "description": "NH3+ 阳离子识别位点，需 Asp/Glu 羧酸盐对接 + 芳香 cation-pi 包围"},
+            {"atom_name": "O1", "residue_type": "anion_recognition",  "description": "COO- 阴离子识别位点，需 Arg/Lys 胍基 bidentate H-bond"},
+            {"atom_name": "O2", "residue_type": "anion_recognition",  "description": "COO- 第二氧，形成 bidentate 约束"},
+            {"atom_name": "C2", "residue_type": "hydrophobic",        "description": "CH2-CH2-CH2 脂肪链，需疏水口袋包裹"}
+          ]
+        },
+        {
+          "chain_id": "A",
+          "chain_type": "proteinChain",
+          "count": 1,
+          "length_range": [150, 300],
+          "_comment_length": "对应方向一：150-300 残基人工蛋白"
+        }
+      ],
+
+      "design_constraints": {
+        "pocket_volume_A3": 150,
+        "pocket_ligand_ratio": 1.5,
+        "_comment": "Binding pocket 体积约 150 A^3，pocket/ligand 体积比约 1.5（buried & shape-complementary）",
+
+        "required_interactions": [
+          {"type": "salt_bridge",  "from": "Asp/Glu.OD/OE",   "to": "GABA.N1",    "distance_max": 3.0, "note": "-3 kcal/mol 贡献"},
+          {"type": "salt_bridge",  "from": "Arg/Lys.NH/NZ",   "to": "GABA.O1/O2", "distance_max": 3.2, "note": "bidentate guanidinium clamp"},
+          {"type": "h_bond",       "from": "Ser/Tyr.OH",      "to": "GABA.N1/O1", "distance_max": 3.5},
+          {"type": "cation_pi",    "from": "Phe/Tyr/Trp",     "to": "GABA.N1",    "distance_max": 6.0, "note": "aromatic cage"},
+          {"type": "hydrophobic",  "from": "Leu/Ile/Val/Phe", "to": "GABA.C2/C3/C4", "sasa_buried_min": 0.7}
+        ],
+
+        "apo_holo_switch": {
+          "enabled": true,
+          "d_delta_nm_min": 1.5,
+          "psi_delta_mV_min": 20.0,
+          "_comment": "要求：delta_d >= 1.5 nm，delta_Psi >= 20 mV（ECR 驱动的 OECT 放大阈值）"
+        }
+      },
+
+      "generation_params": {
+        "N_sample": 800,
+        "seeds": [42, 123, 456, 789, 1011],
+        "use_msa": false,
+        "num_workers": 4,
+        "invfold_topk": 8,
+        "_comment_invfold_topk": "每个 backbone 生成 8 条序列 → 800*5*8 = 32000 初筛池，经 iPAE<0.7 过滤后约 4000"
+      }
+    },
+
+    {
+      "name": "GABA_binder_250aa_with_ECR",
+      "design_modality": "protein",
+      "design_mode": "ligand_binding_protein",
+      "_comment": "更长 scaffold，预留 C 端 loop 用于锚定 8xArg ECR 模块",
+
+      "chains": [
+        {
+          "chain_id": "L",
+          "chain_type": "ligand",
+          "smiles": "[NH3+]CCCC(=O)[O-]",
+          "hotspot_atoms": [
+            {"atom_name": "N1", "residue_type": "cation_recognition"},
+            {"atom_name": "O1", "residue_type": "anion_recognition"},
+            {"atom_name": "O2", "residue_type": "anion_recognition"}
+          ]
+        },
+        {
+          "chain_id": "A",
+          "chain_type": "proteinChain",
+          "count": 1,
+          "length_range": [220, 300],
+          "C_terminal_loop_reserved": 20,
+          "_comment_loop": "末端预留 20 残基柔性 loop 用于后续连接 ECR（8xArg）电荷簇和 PEG-SAM 锚定"
+        }
+      ],
+
+      "generation_params": {
+        "N_sample": 500,
+        "seeds": [2024, 2025, 2026],
+        "invfold_topk": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "glutamate",
+  "canonical_smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+  "n_conformers_requested": 10,
+  "n_conformers_embedded": 10,
+  "selected_conf_id": 7,
+  "selected_mmff94s_energy": -10.724811602165518,
+  "sdf_path": "/Users/lisa/oect-protein-design/data/ligands/glutamate.sdf",
+  "pdb_path": "/Users/lisa/oect-protein-design/data/ligands/glutamate.pdb"
+}

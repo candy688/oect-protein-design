@@ -1,0 +1,57 @@
+# ECR (Engineered Charge Relay) Design Rules
+# Defines spatial and chemical constraints for the charge cluster module
+
+ecr_module:
+  # Charge cluster composition
+  n_charged_residues: 8
+  preferred_residue: ARG    # Guanidinium: pKa ~12.5, always protonated at pH 7.4
+  fallback_residue: LYS     # Amino: pKa ~10.5, backup option
+  
+  # Spatial constraints (relative to C-terminus / electrode anchor)
+  apo_state:
+    cluster_to_cterm_nm: [3.0, 4.0]   # Beyond Debye length
+    description: "Charge cluster retracted, minimal electrode influence"
+  
+  holo_state:
+    cluster_to_cterm_nm: [1.0, 2.0]   # Within Debye length
+    description: "Charge cluster extended toward electrode surface"
+  
+  min_displacement_nm: 1.5             # Minimum cluster movement on binding
+  
+  # Intra-cluster geometry
+  cluster_residue_separation_A: [5.0, 15.0]   # Between Cα of cluster residues
+  surface_exposure_min_sasa_frac: 0.3          # Minimum solvent accessibility
+  avoid_binding_site_distance_A: 8.0           # Keep ECR away from active site
+
+# Electrode interface parameters
+electrode_interface:
+  tether: SAM-PEG4-NTA        # Self-assembled monolayer linker
+  his_tag: 6xHis               # C-terminal tag for NTA binding
+  debye_length_nm: 0.8         # At 150 mM NaCl (physiological)
+  expected_delta_psi_mV: [30, 50]   # Target interface potential change
+
+# Negative controls
+controls:
+  ecr_mutant:
+    mutation: ALA              # Replace all ECR residues with Ala
+    expected_signal: "minimal (<5 mV)"
+  
+  no_ecr:
+    description: "Wild-type design without charge relay"
+    expected_signal: "negligible"
+
+# APBS screening thresholds
+apbs_screening:
+  ionic_strength_M: 0.15
+  delta_psi_threshold_mV: 20.0
+  temperature_K: 298.15
+
+# MD validation parameters
+md_validation:
+  simulation_ns: 50
+  equilibration_ns: 1
+  forcefield: "amber14-all.xml"
+  water_model: "amber14/tip3pfb.xml"
+  temperature_K: 310.15          # 37°C
+  rmsd_stability_max_A: 3.0
+  ecr_displacement_min_A: 5.0

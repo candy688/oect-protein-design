@@ -1,0 +1,184 @@
+@charset "UTF-8";
+
+body {
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #2c3e50;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 30px 36px;
+    background: #fff;
+}
+
+h1 {
+    color: #1a365d;
+    font-size: 21pt;
+    border-bottom: 3px solid #1a365d;
+    padding-bottom: 8px;
+    margin-top: 6px;
+    margin-bottom: 22px;
+    page-break-after: avoid;
+}
+
+h2 {
+    color: #2c5282;
+    font-size: 15.5pt;
+    border-left: 5px solid #3182ce;
+    padding-left: 12px;
+    margin-top: 26px;
+    margin-bottom: 13px;
+    page-break-after: avoid;
+}
+
+h3 {
+    color: #2d3748;
+    font-size: 12.5pt;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+}
+
+h4 {
+    color: #4a5568;
+    font-size: 11pt;
+    margin-top: 16px;
+    margin-bottom: 7px;
+}
+
+p {
+    text-align: justify;
+    margin: 7px 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 13px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+}
+
+th {
+    background: #2b6cb0;
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid #2a4f8c;
+}
+
+td {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e0;
+    vertical-align: top;
+}
+
+tr:nth-child(even) td {
+    background: #f7fafc;
+}
+
+code {
+    background: #f7fafc;
+    color: #c53030;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: "DejaVu Sans Mono", "Fira Code", Monaco, Consolas, monospace;
+    font-size: 9pt;
+    border: 1px solid #e2e8f0;
+}
+
+pre {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 13px 15px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: "DejaVu Sans Mono", "Fira Code", Monaco, Consolas, monospace;
+    font-size: 8.5pt;
+    line-height: 1.5;
+    page-break-inside: avoid;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    border: none;
+}
+
+blockquote {
+    border-left: 4px solid #3182ce;
+    background: #ebf8ff;
+    padding: 9px 15px;
+    margin: 13px 0;
+    color: #2c5282;
+    font-style: italic;
+}
+
+ul, ol {
+    padding-left: 24px;
+    margin: 7px 0;
+}
+
+li {
+    margin: 4px 0;
+}
+
+strong {
+    color: #2b6cb0;
+    font-weight: 700;
+}
+
+hr {
+    border: 0;
+    border-top: 2px dashed #cbd5e0;
+    margin: 22px 0;
+}
+
+a {
+    color: #3182ce;
+    text-decoration: none;
+}
+
+.title {
+    color: #1a365d;
+    font-size: 24pt;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #2c5282;
+    font-size: 13pt;
+    text-align: center;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+@page {
+    size: A4;
+    margin: 18mm 16mm;
+    @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font-size: 9pt;
+        color: #718096;
+    }
+    @bottom-left {
+        content: "OECT · GABA 构象开关蛋白设计";
+        font-size: 9pt;
+        color: #718096;
+    }
+}
+
+@media print {
+    body {
+        padding: 0;
+        max-width: none;
+    }
+    h1, h2, h3 { page-break-after: avoid; }
+    table, pre, blockquote { page-break-inside: avoid; }
+}

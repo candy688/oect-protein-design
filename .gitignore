@@ -1,0 +1,43 @@
+.DS_Store
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Project runtime outputs
+logs/
+outputs/
+lib/logs/
+GABA/data/results/
+
+# Checkpoints, downloaded assets, and vendored upstream model trees
+checkpoints/
+.foundry/
+data/foundry-models/
+GABA/data/foundry-models/
+
+# Large or generated scientific artifacts
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.npz
+*.h5
+
+# Internal agent and audit artifacts that should not ship in the public repo
+AGENTS.md
+GABA/AGENTS.md
+.github/SKILL.md
+.github/copilot-instructions.md
+.github/*.agent.md
+lib/audit.md/
+lib/doc/chatgpt-export_*.md

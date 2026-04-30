@@ -1,0 +1,64 @@
+lb1_residues:
+  - residue: W65
+    chain: A
+    role: aromatic_anchor
+  - residue: S130
+    chain: A
+    role: hbond_selectivity
+  - residue: G151
+    chain: A
+    role: backbone_hbond_to_nh3
+  - residue: S153
+    chain: A
+    role: affinity_modulator
+  - residue: H170
+    chain: A
+    role: cation_recognition
+  - residue: E349
+    chain: A
+    role: salt_bridge_to_nh3
+
+lb2_residues:
+  - residue: Y250
+    chain: A
+    role: cation_pi
+  - residue: W278
+    chain: A
+    role: hydrophobic_seal
+
+motif_freeze_set:
+  - source_pdb: 4MS3
+    source_residue: W65
+    target_ident: TRP
+  - source_pdb: 4MS3
+    source_residue: S130
+    target_ident: SER
+  - source_pdb: 4MS3
+    source_residue: H170
+    target_ident: HIS
+  - source_pdb: 4MS3
+    source_residue: Y250
+    target_ident: TYR
+  - source_pdb: 4MS3
+    source_residue: E349
+    target_ident: GLU
+
+ligand_gaba:
+  name: gamma-aminobutyric acid
+  smiles_neutral: NCCCC(=O)O
+  smiles_zwitterion: "[NH3+]CCCC(=O)[O-]"
+  formula: C4H9NO2
+  molecular_weight_da: 103.12
+  pka_carboxyl: 4.04
+  pka_ammonium: 10.56
+
+pdb_templates:
+  - id: 4MS3
+    state: gaba_bound_closed
+    use: holo_motif_source
+  - id: 4MQE
+    state: apo_open
+    use: apo_reference
+  - id: 4MS4
+    state: baclofen_bound_closed
+    use: orthogonal_validation

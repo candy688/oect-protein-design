@@ -1,0 +1,18 @@
+{
+    "ab42_binder_design": {
+        "dialect": 2,
+        "infer_ori_strategy": "hotspots",
+        "input": "../data/pdb/5OQV_chainA.pdb",
+        "contig": "80-150,/0,A1-42",
+        "select_hotspots": {
+            "A17": "CD1,CD2",
+            "A18": "CG1,CG2",
+            "A19": "CZ,CE1,CE2",
+            "A20": "CZ,CE1,CE2",
+            "A31": "CG2,CD1",
+            "A32": "CG2,CD1",
+            "A34": "CD1,CD2"
+        },
+        "is_non_loopy": true
+    }
+}

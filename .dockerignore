@@ -1,0 +1,12 @@
+outputs/
+logs/
+data/results/
+data/foundry-models/odesign/ckpt/
+data/foundry-models/odesign/data/
+GABA/data/foundry-models/
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+**/*.pyo
+**/*.sif
+.git/

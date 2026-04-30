@@ -1,0 +1,66 @@
+# ============================================================
+# GABA-B1 VFT 正构结合位点关键残基定义
+# 基于 PDB 4MS3（GABA-bound）和 4MS4（R-baclofen-bound）晶体结构
+# 坐标系：GB1b 编号（UniProt O75899），在 GB1a（Q9UBS5）中需 +147 转换
+# ============================================================
+
+## LB1（Lobe 1）锚定残基 — 配体 α-acid 与 γ-amino 基团的核心识别
+LB1_residues:
+  - {residue: W65,  chain: A, role: "H-bond to COO-; hydrophobic stacking with CH2"}
+  - {residue: S130, chain: A, role: "H-bond to COO-; selectivity determinant"}
+  - {residue: G151, chain: A, role: "backbone H-bond to NH3+"}
+  - {residue: S153, chain: A, role: "H-bond; affinity modulator"}
+  - {residue: H170, chain: A, role: "H-bond to NH3+; agonist activation key"}
+  - {residue: E349, chain: A, role: "salt bridge to NH3+; -3 kcal/mol contribution"}
+
+## LB2（Lobe 2）闭合残基 — 激动剂特异；驱动 VFT 从 open → closed 构象切换
+LB2_residues:
+  - {residue: Y250, chain: A, role: "cation-pi to NH3+; agonist specific"}
+  - {residue: W278, chain: A, role: "aromatic cage; hydrophobic seal"}
+
+## ODesign Motif 冻结建议（用于 motif_scaffold 模式）
+# 目的：冻结 5 残基 motif（2 × Arg_mimic / 2 × Asp_mimic / 1 × aromatic）
+# 在 150 - 300 aa de novo scaffold 中自动生成周围结构
+motif_freeze_set:
+  # 酸性三联体（识别 GABA 的 NH3+）
+  - {source_pdb: "4MS3", source_residue: "E349", target_ident: "Asp/Glu"}
+  - {source_pdb: "4MS3", source_residue: "S130", target_ident: "Ser/Asp"}
+  # 碱性冠（识别 GABA 的 COO-）—— 模拟 Arg-crown
+  - {source_pdb: "4MS3", source_residue: "H170", target_ident: "Arg/Lys/His"}
+  - {source_pdb: "4MS3", source_residue: "W65",  target_ident: "Arg（新设计）"}
+  # 芳香笼（识别 GABA 的 CH2-CH2-CH2 脂肪链）
+  - {source_pdb: "4MS3", source_residue: "Y250", target_ident: "Phe/Tyr/Trp"}
+
+## GABA 配体参数
+ligand_GABA:
+  name: "gamma-aminobutyric acid"
+  formula: "C4H9NO2"
+  MW: 103.12  # Da
+  SMILES: "NCCCC(=O)O"
+  SMILES_zwitterion: "[NH3+]CCCC(=O)[O-]"
+  InChI: "InChI=1S/C4H9NO2/c5-3-1-2-4(6)7/h1-3,5H2,(H,6,7)"
+  pKa1_COOH: 4.04
+  pKa2_NH3: 10.56
+  logP: -3.17
+  pocket_volume_A3: 150
+
+## 参考 PDB 结构清单（对应 Pipeline "PDB 模板 · 11 个结构约束"）
+pdb_templates:
+  - {id: "4MS3", state: "GABA-bound, closed/active",           resolution: "2.35 A", use: "holo 态 motif 来源"}
+  - {id: "4MS4", state: "R-baclofen-bound, closed/active",     resolution: "2.45 A", use: "正交激动剂"}
+  - {id: "4MS1", state: "SKF97541-bound, closed",              resolution: "2.60 A", use: "强激动剂"}
+  - {id: "4MQE", state: "apo, open/inactive",                  resolution: "2.50 A", use: "apo 态参考"}
+  - {id: "4MQF", state: "S-2-OH-saclofen-bound, open",         resolution: "2.70 A", use: "拮抗剂负样本"}
+  - {id: "4MR7", state: "CGP54626-bound, open",                resolution: "2.46 A", use: "高亲和拮抗剂"}
+  - {id: "4MR8", state: "CGP52432-bound, open",                resolution: "2.60 A", use: "拮抗剂"}
+  - {id: "4MR9", state: "CGP46381-bound, open",                resolution: "2.75 A", use: "拮抗剂"}
+  - {id: "4MRM", state: "CGP35348-bound, open",                resolution: "2.90 A", use: "弱拮抗剂"}
+  - {id: "4PAS", state: "C 端 coiled-coil",                    resolution: "2.10 A", use: "二聚化 / 全长建模"}
+  - {id: "7C7Q", state: "全长 cryo-EM active + PAM",           resolution: "3.04 A", use: "全长激活态参考"}
+
+## 关键参考文献
+references:
+  - "Geng Y et al. Nature 504, 254-259 (2013) — Structural mechanism of ligand activation in human GABA(B) receptor"
+  - "Mao C et al. Nature 584, 125-129 (2020) — Cryo-EM structures of inactive and active GABA(B) receptor"
+  - "Shaye H et al. Sci Adv 7, eabg3362 (2021) — Molecular mechanisms of metabotropic GABA(B) receptor"
+  - "Park J et al. Nat Commun 16 (2025) — Conformational dynamics of GABA-B VFT path-metadynamics"

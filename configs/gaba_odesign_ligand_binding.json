@@ -1,0 +1,15 @@
+[
+  {
+    "name": "gaba_ligand_binding",
+    "chains": [
+      {
+        "chain_type": "proteinChain",
+        "sequence": "150-300"
+      },
+      {
+        "chain_type": "ligand",
+        "smiles": "[NH3+]CCCC(=O)[O-]"
+      }
+    ]
+  }
+]

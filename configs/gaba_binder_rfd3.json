@@ -1,0 +1,13 @@
+{
+    "gaba_binder_buried": {
+        "input": "data/ligands/gaba.pdb",
+        "length": "180-250",
+        "ligand": "GAB",
+        "select_fixed_atoms": {
+            "GAB": ""
+        },
+        "select_buried": {
+            "GAB": "N1,C2,C3,C4,O5,O6"
+        }
+    }
+}

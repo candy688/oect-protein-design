@@ -1,0 +1,10 @@
+{
+  "name": "gaba",
+  "canonical_smiles": "[NH3+]CCCC(=O)[O-]",
+  "n_conformers_requested": 10,
+  "n_conformers_embedded": 10,
+  "selected_conf_id": 9,
+  "selected_mmff94s_energy": -105.0210771743915,
+  "sdf_path": "/Users/lisa/oect-protein-design/data/ligands/gaba.sdf",
+  "pdb_path": "/Users/lisa/oect-protein-design/data/ligands/gaba.pdb"
+}

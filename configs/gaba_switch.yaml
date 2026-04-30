@@ -1,0 +1,56 @@
+# Direction 1: GABA Conformational Switch Protein Design
+# Uses RFdiffusion3 motif scaffolding mode
+
+target_name: "gaba_switch"
+mode: "motif_scaffold"
+
+# Ligand info
+ligand_pdb: "data/ligands/gaba.pdb"
+ligand_smiles: "NCCCC(=O)O"
+
+# Binding pocket design
+# Key residues for GABA coordination:
+#   - Arg/Lys: salt bridge to GABA carboxylate (COO-)
+#   - Asp/Glu: H-bond to GABA amine (NH3+)
+#   - Phe/Tyr/Trp: aromatic cage for hydrophobic stabilization
+#   - Thr/Ser: H-bond donors for backbone
+motif_residues: ""  # Will be defined after pocket geometry analysis
+pocket_size: 180  # ~180 Å³ for GABA (MW 103, slightly larger than DA pocket)
+
+# Scaffold parameters
+min_length: 150  # ~150 residues minimum for conformational switch
+max_length: 300  # ~300 residues max
+topology: "two_state"  # Design for bistable conformational switch
+
+# Conformational switch design
+# State A (apo/open): no signal output
+# State B (bound/closed): electrochemical signal via exposed redox tag
+switch_design:
+  state_a: "open"
+  state_b: "closed"
+  hinge_region: true  # Include flexible hinge for conformational change
+  signal_domain: "C-terminal"  # Cysteine-rich domain for Au-S OECT gate attachment
+
+# OECT integration
+oect_params:
+  gate_material: "Au"
+  immobilization: "SAM-NHS"  # Self-assembled monolayer + NHS coupling
+  linker: "PEG4"  # Flexible linker to preserve conformational freedom
+  orientation: "C-terminal"  # C-term attached, N-term faces solution
+
+# Selectivity requirements
+selectivity:
+  target: "GABA"
+  must_reject:
+    - "glutamate"  # MW 147, larger, 2 carboxylates
+    - "glycine"    # MW 75, smaller
+    - "alanine"    # MW 89, similar size
+  selectivity_mechanism: "pocket_size_charge"
+  # GABA: 4-carbon chain + 1 COO- + 1 NH3+
+  # Glutamate: 4-carbon + 2 COO- + 1 NH3+ → charge rejection
+  # Glycine: 1-carbon → too small to trigger switch
+
+# Design parameters
+num_designs: 500
+device: "mps"
+seed: 42
